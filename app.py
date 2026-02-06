@@ -6,11 +6,15 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from nltk.corpus import stopwords
 import joblib
+import nltk
+import os
 
 app = Flask(__name__)
 CORS(app)
-import nltk
-nltk.download("stopwords")
+nltk_data_path = "/tmp/nltk_data"
+os.makedirs(nltk_data_path, exist_ok=True)
+nltk.data.path.append(nltk_data_path)
+nltk.download("stopwords", download_dir=nltk_data_path)
 
 RAW_SKILLS = [
   "C","C#","C++","Java","Python","PHP","Kotlin","R","Swift","Objective-C",
@@ -197,6 +201,9 @@ skilll= [s.lower() for s in skillss]
 minus_skill= [s for s in a_skills if s not in skilll]
 SKILLS = sorted({s.lower() for s in RAW_SKILLS}, key=len, reverse=True)
 STOP_WORDS = set(stopwords.words("english"))
+model = joblib.load("job_role_model.pkl")
+vector = joblib.load("tfidf_vectorizer.pkl")
+
 
 def clean_text(text: str) -> str:
     text = text.lower()
@@ -282,9 +289,7 @@ def predict():
 
 
 
-    model = joblib.load("job_role_model.pkl")
-    vector = joblib.load("tfidf_vectorizer.pkl")
-
+  
 
 
   
