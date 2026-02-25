@@ -288,36 +288,9 @@ def predict():
 
 
 
-
-    test =[
-        "c",
-        "c++",
-        "ci/cd",
-        "collaboration",
-        "css",
-        "fastapi",
-        "git",
-        "github",
-        "html",
-        "javascript",
-        "leadership",
-        "less",
-        "mongodb",
-        "mysql",
-        "next.js",
-        "postgresql",
-        "python",
-        "seo",
-        "tailwind css",
-        "typescript",
-        "web development",
-        "websockets"
-        ]
-
-
   
 
-    vec= vector.transform(test)
+    vec= vector.transform(resume_skills)
     predic=model.predict_proba(vec)[0]
     classes = model.classes_
     top_idx = predic.argsort()[-3:][::-1]
