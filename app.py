@@ -288,9 +288,9 @@ def predict():
 
 
 
-  
+    res_skill = ",".join(resume_skills)
 
-    vec= vector.transform(resume_skills)
+    vec= vector.transform([res_skill])
     predic=model.predict_proba(vec)[0]
     classes = model.classes_
     top_idx = predic.argsort()[-3:][::-1]
